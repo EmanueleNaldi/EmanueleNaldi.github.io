@@ -71,13 +71,19 @@
       <article class="paper">
         <span class="badge">Out Now!</span>
         <h3>Convergence of zeroth-order proximal point algorithms in the high-temperature regime</h3>
-        <p class="authors">with Hippolyte Labarrière, Cesare Molinari and Silvia Villa. <a class="btn" href="https://doi.org/10.48550/arxiv.2605.11929" target="_blank" rel="noopener noreferrer">arxiv preprint</a></p>
-        <p>We study zeroth-order proximal point algorithms in the fixed positive-temperature regime. Unlike vanishing-temperature analyses, we interpret ZOPPA at fixed temperature as an exact proximal-point method for a smoothed auxiliary objective.</p>
-<p>The zeroth-order proximal operator (ZOPO) is</p>
-          \[ \operatorname{zprox}_{\lambda,f}^{\delta}(x) = \frac{ \mathbb{E}_{Y\sim\mathcal{N}(x,\lambda\delta I)} \left[ Y\exp\left(-f(Y)/\delta\right) \right] }{ \mathbb{E}_{Y\sim\mathcal{N}(x,\lambda\delta I)} \left[ \exp\left(-f(Y)/\delta\right) \right] }. \]
-          <p>ZOPPA then iterates</p>
-          \[ x^{k+1} = \operatorname{zprox}_{\lambda,f}^{\delta}(x^k). \]
-        <figure class="figure"><img src="assets/img/zoppa_plot.jpg" alt="Plot comparing the true prox, the true value of ZOPO and S-ZOPO (N=5000) as a function of delta"></figure>
+        <p class="authors">with Hippolyte Labarrière, Cesare Molinari and Silvia Villa. <a class="btn" href="https://doi.org/10.48550/arXiv.2605.11929" target="_blank" rel="noopener noreferrer">arXiv preprint</a></p>
+        <p>We study zeroth-order proximal point methods for nonconvex black-box optimization at a fixed, positive temperature. Instead of sending the temperature to zero, which makes sampling unreliable, we read the soft proximal point algorithm (s-PPA) as an exact proximal point method on a smoothed auxiliary objective.</p>
+        <p>The soft proximal operator (s-PO) is</p>
+          \[ \operatorname{sprox}_{\lambda,f}^{\delta}(x) = \frac{ \mathbb{E}_{Y\sim\mathcal{N}(x,\lambda\delta I)} \left[ Y\exp\left(-f(Y)/\delta\right) \right] }{ \mathbb{E}_{Y\sim\mathcal{N}(x,\lambda\delta I)} \left[ \exp\left(-f(Y)/\delta\right) \right] }. \]
+          <p>s-PPA then iterates</p>
+          \[ x^{k+1} = \operatorname{sprox}_{\lambda,f}^{\delta}(x^k), \]
+          <p>and replacing the expectations with Monte Carlo averages over <em>N</em> Gaussian samples gives the practical method 0-PPA.</p>
+        <ul>
+<li>s-PPA converges to stationary points of the soft Moreau envelope, with explicit bounds relating this smoothed problem to the original objective.</li>
+<li>0-PPA converges almost surely when the batch size grows polynomially, and we give explicit oracle complexity bounds.</li>
+<li>On a stiff penalty problem, 0-PPA stays stable at larger step sizes than finite-difference gradient descent.</li>
+</ul>
+        <figure class="figure"><img src="assets/img/spo_plot.svg" alt="Plot of the classical prox, s-PO and its Monte Carlo estimate 0-PO (N = 5000) as functions of the temperature δ"></figure>
       </article>
     </section>
 
